@@ -1,0 +1,53 @@
+# ============================================================
+# 智能电商推荐系统 - 应用配置
+# ============================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    connection-timeout: 300000      # 连接超时：5分钟
+    keep-alive-timeout: 300000
+
+spring:
+  # 数据库连接配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/smart_mall?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 123456                 # ← 改成你自己的MySQL root密码！
+
+  # ========== 新增：Redis配置 ==========
+  data:
+    redis:
+      host: localhost          # Redis服务器地址
+      port: 6379               # 默认端口
+      database: 0              # 使用第0号数据库
+      timeout: 5000            # 连接超时时间（毫秒）
+      lettuce:
+        pool:
+          max-active: 20       # 最大连接数
+          max-idle: 10         # 最大空闲连接数
+          min-idle: 5          # 最小空闲连接数
+          max-wait: 3000       # 获取连接最大等待时间（毫秒）
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 开启驼峰命名自动映射：数据库的 create_time → Java的 createTime
+    map-underscore-to-camel-case: true
+    # 开启SQL日志：在控制台打印每次执行的SQL（调试用，上线前关掉）
+    #log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 主键自增策略
+      id-type: auto
+
+# 自定义配置：JWT密钥（后续登录功能用到）
+jwt:
+  secret: SmartMall2024SecretKeyForJWTTokenGeneration0123456789
+  expiration: 86400000               # token有效期：24小时（毫秒）
+  # 缓存开关（压测对比用）
+cache:
+  enabled: true                    # true=开启缓存  false=关闭缓存

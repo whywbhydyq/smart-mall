@@ -1,0 +1,287 @@
+### 测试1：注册一个新用户
+POST http://localhost:8080/api/user/register
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "123456",
+  "confirmPassword": "123456",
+  "nickname": "张三"
+}
+
+### 测试2：用错误的确认密码注册（应该报错）
+POST http://localhost:8080/api/user/register
+Content-Type: application/json
+
+{
+  "username": "lisi",
+  "password": "123456",
+  "confirmPassword": "654321",
+  "nickname": "李四"
+}
+
+### 测试3：重复注册相同用户名（应该报错）
+POST http://localhost:8080/api/user/register
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "123456",
+  "confirmPassword": "123456",
+  "nickname": "张三2号"
+}
+
+### 测试4：登录（正确的用户名密码）
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "123456"
+}
+
+### 测试5：登录（错误密码，应该报错）
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "wrong_password"
+}
+
+### 测试6：不带Token访问受保护接口（应该返回401）
+GET http://localhost:8080/api/user/info
+
+### 测试7：带Token访问受保护接口
+# ↓↓↓ 把下面的 token 替换成测试4返回的 token ↓↓↓
+GET http://localhost:8080/api/user/info
+Authorization: Bearer 这里粘贴测试4返回的token
+
+
+### 测试8：获取树形分类列表
+GET http://localhost:8080/api/category/tree
+
+### 测试9：获取所有分类（平铺）
+GET http://localhost:8080/api/category/list
+
+### 测试10：获取 "手机数码" 下的子分类
+GET http://localhost:8080/api/category/children/1
+
+### 测试11：商品列表（第1页，每页5条）
+GET http://localhost:8080/api/product/list?pageNum=1&pageSize=5
+
+### 测试12：搜索商品（关键词：华为）
+GET http://localhost:8080/api/product/list?pageNum=1&pageSize=10&keyword=华为
+
+### 测试13：按分类筛选（分类4=手机）
+GET http://localhost:8080/api/product/list?pageNum=1&pageSize=10&categoryId=4
+
+### 测试14：商品详情
+GET http://localhost:8080/api/product/detail/1
+
+### 测试15：热门商品（前5个）
+GET http://localhost:8080/api/product/hot?limit=5
+
+### 测试16：管理员登录
+POST http://localhost:8080/api/admin/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 测试17：管理员添加商品（需要先用测试16的token替换下面的token）
+POST http://localhost:8080/api/admin/product/add
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NzI3MDAxNTIsImV4cCI6MTc3Mjc4NjU1Mn0.KrzMANErx317tY6fNwTXUo5RSnVmFS7HYaaAIeHjPKfI435BakY10dhXw7Mu47yM
+
+{
+  "name": "Sony WH-1000XM5 无线降噪耳机",
+  "categoryId": 6,
+  "price": 2499.00,
+  "originalPrice": 2999.00,
+  "stock": 50,
+  "description": "全球顶级降噪耳机，30小时续航",
+  "status": 1
+}
+
+### 测试18：管理员查看商品列表
+GET http://localhost:8080/api/admin/product/list?pageNum=1&pageSize=10
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NzI3MDAxNTIsImV4cCI6MTc3Mjc4NjU1Mn0.KrzMANErx317tY6fNwTXUo5RSnVmFS7HYaaAIeHjPKfI435BakY10dhXw7Mu47yM
+
+### 测试19：不带token访问管理员接口（应该返回401）
+GET http://localhost:8080/api/admin/product/list?pageNum=1&pageSize=10
+
+### 测试20：用户登录（获取token，后面的测试都要用）
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "123456"
+}
+
+### 测试21：添加商品到购物车（iPhone 15 Pro Max）
+POST http://localhost:8080/api/cart/add
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+{
+  "productId": 1,
+  "quantity": 1
+}
+
+### 测试22：添加第二个商品到购物车（AirPods Pro 2）
+POST http://localhost:8080/api/cart/add
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+{
+  "productId": 6,
+  "quantity": 2
+}
+
+### 测试23：查看购物车列表
+GET http://localhost:8080/api/cart/list
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+### 测试24：获取购物车数量
+GET http://localhost:8080/api/cart/count
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+### 测试25：创建订单（用测试23返回的cartId替换下面的数字）
+POST http://localhost:8080/api/order/create
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+{
+  "address": "北京市海淀区中关村大街1号",
+  "receiverName": "张三",
+  "receiverPhone": "13800138000",
+  "cartIds": [2, 1]
+}
+
+### 测试26：查看订单列表
+GET http://localhost:8080/api/order/list?pageNum=1&pageSize=10
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+### 测试27：查看订单详情（用测试25返回的orderNo替换）
+GET http://localhost:8080/api/order/detail/2029490153328316416
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+### 测试28：模拟支付（用测试25返回的orderNo替换）
+POST http://localhost:8080/api/order/pay/2029490153328316416
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+### 测试29：再次查看订单（确认状态变为已付款）
+GET http://localhost:8080/api/order/detail/2029490153328316416
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+### 测试30：记录浏览行为（浏览了商品3，停留了30秒）
+POST http://localhost:8080/api/order/log/view
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+{
+  "productId": 3,
+  "duration": 30
+}
+
+### 测试31：记录评分行为（给商品1打5分）
+POST http://localhost:8080/api/order/log/rating
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMjkwOSwiZXhwIjoxNzcyNzg5MzA5fQ.jIz1CEDjsIdsn-5BoFMDT0eYhxPrvd1LOFb1GSgAIuNG4cpV5foS7KMAMlECs7KC
+
+{
+  "productId": 1,
+  "rating": 5
+}
+
+### 测试32：不带token访问购物车（应该返回401）
+GET http://localhost:8080/api/cart/list
+
+
+### 测试33：管理员登录（获取管理员token）
+POST http://localhost:8080/api/admin/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### 触发相似度矩阵计算（超时设长一点）
+# @no-redirect
+# @no-cookie-jar
+POST http://localhost:8080/api/recommend/compute
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NzI3ODU3ODUsImV4cCI6MTc3Mjg3MjE4NX0.yHXmegAXlqeaZ9Mqo3EmAo2pzw3VwlS7ndkVrBLALQQADCDi5MiePJBJTxlnCMrQ
+Content-Type: application/json
+
+{}
+
+> {%
+    client.global.set("request.timeout", 300000);
+    client.test("计算成功", function() {
+        client.assert(response.status === 200, "状态码不是200");
+    });
+%}
+
+### 测试35：查看 iPhone 15 Pro Max 的相关推荐
+GET http://localhost:8080/api/recommend/item/1?topN=6
+
+### 测试36：查看 华为 Mate 60 Pro 的相关推荐
+GET http://localhost:8080/api/recommend/item/2?topN=6
+
+### 测试37：查看 AirPods Pro 2 的相关推荐
+GET http://localhost:8080/api/recommend/item/6?topN=6
+
+### 测试38：用户登录（zhangsan，获取用户token）
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "username": "zhangsan",
+  "password": "123456"
+}
+
+### 测试39：zhangsan的个性化推荐（猜你喜欢）
+GET http://localhost:8080/api/recommend/user?topN=6
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MSwidXNlcm5hbWUiOiJ6aGFuZ3NhbiIsImlhdCI6MTc3MjcwMzk5NCwiZXhwIjoxNzcyNzkwMzk0fQ.aQUx1bay5PMWP6wPbh4vcpS7KI-TRe_1CEmXU2M7y2RY-td7AtBy1IUhHTKlQv-r
+
+### 测试40：冷启动用户登录（user_j，行为很少）
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "username": "user_j",
+  "password": "123456"
+}
+
+### 测试41：冷启动用户的推荐（应该返回热门商品）
+GET http://localhost:8080/api/recommend/user?topN=6
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiVVNFUiIsInVzZXJJZCI6MTEsInVzZXJuYW1lIjoidXNlcl9qIiwiaWF0IjoxNzcyNzA0Mjg0LCJleHAiOjE3NzI3OTA2ODR9.U-yc-6PiSfIq3kozlGdWRNah6Pbvh-2F_evHyzWSkGHa3XI0ANAM60h6SZtPPDUu
+
+
+
+### 测试42：第一次访问热门商品（应该看到 Cache MISS）
+GET http://localhost:8080/api/product/hot?limit=5
+
+### 测试43：第二次访问热门商品（应该看到 Cache HIT）
+GET http://localhost:8080/api/product/hot?limit=5
+
+### 测试44：第一次访问商品详情（Cache MISS）
+GET http://localhost:8080/api/product/detail/1
+
+### 测试45：第二次访问商品详情（Cache HIT）
+GET http://localhost:8080/api/product/detail/1
+
+### 测试46：第一次访问相关推荐（Cache MISS）
+GET http://localhost:8080/api/recommend/item/1?topN=6
+
+### 测试47：第二次访问相关推荐（Cache HIT）
+GET http://localhost:8080/api/recommend/item/1?topN=6
+
+### 测试48：算法评估实验（用管理员token）
+GET http://localhost:8080/api/evaluation/run?topN=10
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NzI3OTYzNzYsImV4cCI6MTc3Mjg4Mjc3Nn0.84V0f6YxziDe_3eS7Q5i8IuH_jjyBHK4Xm9fqwRR3UYELtM_uur_0dPnyZzWd3Xe
